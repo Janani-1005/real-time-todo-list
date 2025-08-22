@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> REAL-TIME TO-dO LIST</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="card" role="application" aria-labelledby="title">
+    <h1 id="title">Real-Time To-Do List</h1>
+
+    <div class="controls" aria-hidden="false">
+      <input id="newTask" type="text" placeholder="Add new task and press Enter" aria-label="New task">
+      <button id="addBtn" aria-label="Add task">Add</button>
+    </div>
+
+    <ul id="todoList" class="todo-list" aria-live="polite"></ul>
+
+    <div class="meta">
+      <span id="count">0 tasks</span>
+      <div>
+        <button id="clearCompleted" class="icon" title="Clear completed">Clear completed</button>
+        <button id="clearAll" class="icon" title="Clear all">Clear all</button>
+        </div>
+    </div>
+  </main>

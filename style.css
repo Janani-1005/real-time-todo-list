@@ -1,0 +1,69 @@
+:root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#94a3b8; --success:#16a34a;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071024 0%, #071b2f 100%);
+      color:#e6eef8; padding:24px;
+    }
+
+    .card{
+      width:100%; max-width:560px; background:linear-gradient(180deg,var(--card), #071826);
+      border-radius:14px; padding:20px; box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+
+    h1{margin:0 0 12px; font-size:20px; letter-spacing:0.2px}
+    .controls{display:flex; gap:8px; margin-bottom:12px}
+    .controls input{
+      flex:1; padding:10px 12px; border-radius:10px; border:none; outline:none;
+      background:var(--glass); color:inherit; font-size:15px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .controls button{
+      padding:10px 14px; border-radius:10px; border:none; cursor:pointer;
+      background:linear-gradient(180deg,var(--accent),#5b21b6); color:white; font-weight:600;
+      transition:transform .12s ease;
+    }
+    .controls button:active{transform:scale(.98)}
+
+    ul.todo-list{list-style:none; margin:0; padding:0; display:block; gap:8px}
+    li.task{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 12px; margin-bottom:8px; border-radius:10px;
+      background: rgba(255,255,255,0.02); font-size:15px;
+      transform-origin: left center;
+      transition: transform .18s ease, opacity .18s ease, height .18s ease, margin .18s ease;
+      overflow:hidden;
+    }
+
+    .task .left{display:flex; align-items:center; gap:10px}
+    .checkbox{
+      width:18px; height:18px; border-radius:6px; border:1px solid rgba(255,255,255,0.08);
+      display:inline-grid; place-items:center; cursor:pointer;
+      background:transparent;
+    }
+    .checkbox.checked{background:var(--success); border-color:rgba(0,0,0,0.2)}
+
+    .task .text{max-width:360px; word-break:break-word; color:var(--muted)}
+    .task.completed .text{ text-decoration:line-through; color:rgba(255,255,255,0.45) }
+
+    .actions{display:flex; gap:8px; align-items:center}
+    button.icon{
+      border:none; background:transparent; color:var(--muted); cursor:pointer; font-size:16px;
+      padding:6px; border-radius:8px;
+    }
+    button.icon:hover{background:rgba(255,255,255,0.02); color:#fff}
+
+    /* exit animation helper (applied before removal) */
+    .removing{
+      transform:scale(.92) translateX(10px); opacity:0; height:0; margin:0; padding:0;
+    }
+
+    .meta{margin-top:12px; font-size:13px; color:rgba(255,255,255,0.35); display:flex; justify-content:space-between}
+    @media (max-width:520px){ .task .text{ max-width:180px } }
+    
